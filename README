@@ -1,0 +1,96 @@
+========================================
+K Plus Proches Voisins - README
+Licence 2 Informatique - UJM
+========================================
+
+Auteurs : Avan Yelda, Landry Nduwimana, Orcun Hatice
+
+1. COMPILATION
+--------------
+Pour compiler le programme principal :
+
+    make
+
+Cela genere l'executable : kppv
+
+Pour compiler le programme de generation de fichiers de tests :
+
+    make generer
+
+Cela genere l'executable : generer
+
+Pour compiler le programme de mesure des temps de calcul :
+
+    make mesure
+
+Cela genere l'executable : mesure
+
+Pour nettoyer les fichiers compiles :
+
+    make clean
+
+2. EXECUTION DU PROGRAMME PRINCIPAL
+-------------------------------------
+Sans fichier de donnees :
+
+    ./kppv
+
+Avec un fichier de donnees :
+
+    ./kppv exemple/blobs.txt
+
+3. GENERATION DE FICHIERS DE TESTS
+------------------------------------
+IMPORTANT : compiler generer avant tout avec 'make generer'
+
+Syntaxe :
+
+    ./generer <nom_fichier> <nb_points> <nb_classes>
+
+Exemple : generer 1000 points, 2 classes :
+
+    ./generer mon_fichier.txt 1000 2
+
+4. MESURE DES TEMPS DE CALCUL
+-------------------------------
+IMPORTANT : generer les fichiers aleatoires avant de lancer mesure.
+Lancer dans cet ordre :
+
+    make generer
+    make mesure
+
+    for n in 100 1000 10000 100000; do
+        for f in $(seq 0 19); do
+            ./generer exemple/rand_${n}_${f}.txt $n 3
+        done
+    done
+
+    ./mesure
+
+Les resultats sont sauvegardes dans : resultats_mesure.csv
+
+5. FORMAT DES FICHIERS DE DONNEES
+-----------------------------------
+Premiere ligne : n d c
+  n = nombre de points
+  d = dimension (2 dans ce projet)
+  c = nombre de classes
+
+Lignes suivantes : classe coord_x coord_y
+  classe : entier entre 1 et c
+  coord_x, coord_y : reels entre -1 et 1
+
+Exemple :
+  4 2 2
+  1 0.5 0.67
+  1 0.45 0.1111
+  2 -0.4 -1
+  2 -0.75 -0.3212
+
+6. UTILISATION DE L'INTERFACE
+-------------------------------
+- Mode Creation : permet d'ajouter des points manuellement ou via fichier
+- Mode K-PPV   : permet de chercher les K plus proches voisins d'un point
+- Valeur de K  : saisir la valeur de K dans la zone prevue
+- Options      : voisinage (cercle), prise de decision (classe majoritaire)
+- Methode      : choisir entre tableau (exhaustif) ou arbre k-d (rapide)

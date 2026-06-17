@@ -1,0 +1,117 @@
+\documentclass{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{graphicx}
+
+\title{K Plus Proches Voisins}
+\author{Landry NDUWIMANA, Yelda AVAN, Hatice ORCUN}
+\date{Mai 2026 --- Licence 2 Informatique --- UJM}
+
+\begin{document}
+
+\begin{frame}
+\titlepage
+\end{frame}
+
+\begin{frame}{Introduction}
+La méthode des K Plus Proches Voisins (K-PPV) est une méthode de classification :
+\begin{itemize}
+    \item on dispose d'un ensemble de points dont on connaît la classe
+    \item pour un nouveau point, on cherche ses K voisins les plus proches
+    \item on lui attribue la classe majoritaire parmi ces K voisins
+\end{itemize}
+\vspace{0.3cm}
+Dans ce projet, nous avons implémenté et comparé deux approches :
+la méthode tableau (exhaustive) et l'arbre K-D (optimisée).
+\end{frame}
+
+\begin{frame}{Protocole expérimental}
+\begin{itemize}
+    \item Mesure du temps CPU avec \texttt{clock()} en C
+    \item Variable N : 100, 1000, 10000, 100000 points
+    \item Variable K : 1, 3, 10, 50 voisins
+    \item 10 répétitions par fichier, moyenne sur 20 fichiers aléatoires
+    \item Jeux de données : aléatoires uniformes, soleil, circles, blobs, moons
+\end{itemize}
+\vspace{0.3cm}
+Seul le temps de calcul du K-PPV est mesuré,
+pas le chargement ni la construction de l'arbre.
+\end{frame}
+
+\begin{frame}{Les deux méthodes}
+\textbf{Méthode tableau :}
+\begin{itemize}
+    \item calcul de la distance à tous les points
+    \item complexité linéaire en N
+\end{itemize}
+\vspace{0.3cm}
+\textbf{Arbre K-D :}
+\begin{itemize}
+    \item divise l'espace en zones rectangulaires
+    \item élagage : si une zone est trop loin, on ne l'explore pas
+    \item plus efficace pour les grands jeux de données
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Résultats --- points aléatoires}
+\begin{columns}
+    \column{0.5\textwidth}
+    \begin{figure}
+        \includegraphics[width=\textwidth]{graphique_N.png}
+        \caption{Temps en fonction de N (K=3)}
+    \end{figure}
+    \column{0.5\textwidth}
+    \begin{figure}
+        \includegraphics[width=\textwidth]{graphique_K.png}
+        \caption{Temps en fonction de K (N=100000)}
+    \end{figure}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Résultats --- données soleil}
+\begin{columns}
+    \column{0.5\textwidth}
+    \begin{figure}
+        \includegraphics[width=\textwidth]{graphique_sun_N.png}
+        \caption{Temps en fonction de N (K=3)}
+    \end{figure}
+    \column{0.5\textwidth}
+    \begin{figure}
+        \includegraphics[width=\textwidth]{graphique_sun_K.png}
+        \caption{Temps en fonction de K (N=100000)}
+    \end{figure}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Résultats --- autres jeux de données}
+\begin{columns}
+    \column{0.5\textwidth}
+    \begin{figure}
+        \includegraphics[width=\textwidth]{graphique_circles_K.png}
+        \caption{Circles (250 points)}
+    \end{figure}
+    \column{0.5\textwidth}
+    \begin{figure}
+        \includegraphics[width=\textwidth]{graphique_blobs_K.png}
+        \caption{Blobs (500 points)}
+    \end{figure}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Analyse et conclusion}
+\begin{itemize}
+    \item Sur les grands jeux de données (N=100000),
+          l'arbre K-D est environ 50 fois plus rapide
+    \item Sur les petits jeux (circles, blobs),
+          les deux méthodes sont comparables
+    \item L'élagage est d'autant plus efficace
+          que le nombre de points est grand
+\end{itemize}
+\vspace{0.3cm}
+L'arbre K-D est une structure bien adaptée à la recherche
+des K-PPV pour les grands jeux de données.
+Pour les petits jeux, la méthode tableau reste suffisante.
+\end{frame}
+
+\end{document}
